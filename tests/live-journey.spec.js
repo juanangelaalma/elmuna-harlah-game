@@ -144,7 +144,7 @@ test('WebGL fallback leaves schedule, preview and details usable', async ({ page
   await page.clock.setFixedTime(new Date('2026-11-23T04:00:00Z'));
   await page.goto('/#timeline');
   const { section, find, slider, detail } = ui(page);
-  await section.getByRole('heading', { name: 'Perjalanan kita. Hari demi hari.' }).scrollIntoViewIfNeeded();
+  await slider.scrollIntoViewIfNeeded();
   await expect(find('fallback')).toHaveText('Visual 3D tidak tersedia. Status dan jadwal tetap dapat digunakan.');
   await expect(find('fallback')).toBeVisible();
   await expect(section.locator('[data-journey-node]:visible')).toHaveCount(0);

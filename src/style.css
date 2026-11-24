@@ -306,7 +306,9 @@ em {
   flex-direction: column;
   justify-content: center;
   align-items: center;
-  padding: 68px 50px 0 20px;
+  align-self: center;
+  padding: 78px 64px 10px 20px;
+  overflow: hidden;
 }
 .poster-stack {
   position: relative;
@@ -369,152 +371,6 @@ em {
 }
 .poster-controls button:hover {
   background: var(--gold);
-}
-.festival {
-  position: relative;
-  min-width: 0;
-  align-self: center;
-  color: var(--ink);
-  background: #edf4f5;
-  border: 1px solid #cddfdf;
-  border-radius: 22px;
-  margin-left: 12px;
-  overflow: hidden;
-}
-.festival-heading {
-  display: flex;
-  flex-direction: column;
-  gap: 8px;
-  padding: 25px 26px 0;
-}
-.festival-heading > span {
-  font: 700 10px "Space Grotesk", sans-serif;
-  letter-spacing: 1px;
-  color: #3155b0;
-}
-.festival-heading strong {
-  font-size: 21px;
-  letter-spacing: -0.7px;
-}
-.festival-scene {
-  position: relative;
-  height: 390px;
-}
-.festival canvas {
-  width: 100%;
-  height: 100%;
-  display: block;
-  cursor: grab;
-  touch-action: pan-y;
-}
-.festival-hotspot {
-  position: absolute;
-  transform: translate(-50%, -50%);
-  min-height: 44px;
-  padding: 8px 11px;
-  display: flex;
-  align-items: center;
-  gap: 6px;
-  white-space: nowrap;
-  border: 1px solid #c3d2db;
-  background: #fffef5;
-  border-radius: 8px;
-  color: #25383d;
-  font: 600 11px "DM Sans", sans-serif;
-  cursor: pointer;
-  box-shadow: 0 3px 0 #25383d14;
-}
-.festival-hotspot > span {
-  color: #3654a5;
-  font-size: 10px;
-}
-.festival-portal {
-  background: var(--gold);
-  border-color: #c1922b;
-}
-.festival-hotspot:focus-visible,
-.festival-controls button:focus-visible {
-  outline: 3px solid #254dc5;
-  outline-offset: 3px;
-  z-index: 2;
-}
-.festival-hotspot:hover {
-  border-color: #254dc5;
-}
-.festival-controls {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 8px;
-  padding: 0 16px 16px 22px;
-}
-.festival-controls p {
-  font-size: 11px;
-  line-height: 1.6;
-  max-width: 210px;
-  color: #465e64;
-  margin: 0;
-}
-.festival-controls > div {
-  display: flex;
-  gap: 4px;
-}
-.festival-controls button {
-  width: 44px;
-  height: 44px;
-  border: 1px solid #bdcfd2;
-  border-radius: 50%;
-  background: transparent;
-  color: #25383d;
-  font-size: 20px;
-  cursor: pointer;
-}
-.festival-controls button:disabled {
-  opacity: 0.4;
-  cursor: default;
-}
-.festival-unavailable canvas {
-  display: none;
-}
-.festival-unavailable .festival-scene {
-  height: auto;
-}
-.festival-unavailable .festival-hotspots {
-  display: grid;
-  gap: 12px;
-  padding: 25px;
-}
-.festival-unavailable .festival-hotspot {
-  position: static;
-  transform: none;
-  justify-content: center;
-}
-.play-inner .hero-posters {
-  margin: 0;
-  color: #fffde5;
-}
-@media (max-width: 700px) {
-  .festival {
-    margin: 32px 0 0;
-  }
-  .festival-heading {
-    padding: 22px 18px 0;
-  }
-  .festival-scene {
-    height: 330px;
-  }
-  .festival-hotspot {
-    padding: 6px 8px;
-    font-size: 10px;
-    gap: 4px;
-  }
-  .festival-controls {
-    padding: 0 10px 14px 14px;
-  }
-  .festival-controls p {
-    max-width: 155px;
-    font-size: 10px;
-  }
 }
 .edition {
   position: absolute;
@@ -873,65 +729,6 @@ h2 {
 }
 .events-foot svg {
   width: 15px;
-}
-.play-section {
-  background: var(--blue);
-  background-image:
-    linear-gradient(#ffffff0b 1px, transparent 1px),
-    linear-gradient(90deg, #ffffff0b 1px, transparent 1px);
-  background-size: 56px 56px;
-  color: #fffde5;
-  overflow: hidden;
-}
-.play-inner {
-  display: grid;
-  grid-template-columns: 1fr 1fr;
-  gap: 70px;
-  min-height: 510px;
-  align-items: center;
-}
-.play-copy {
-  padding: 60px 0;
-}
-.play-copy .eyebrow {
-  font-size: 8px;
-  color: #c3c8f7;
-}
-.play-copy h2 {
-  font-size: 66px;
-  letter-spacing: -3px;
-}
-.play-copy h2 span {
-  font-family: "Lora", serif;
-  font-style: italic;
-  font-weight: 400;
-  color: var(--gold);
-}
-.play-copy > p {
-  max-width: 320px;
-  font-size: 12px;
-  line-height: 1.9;
-  color: #e2efff;
-}
-.game-facts {
-  display: flex;
-  gap: 22px;
-  margin: 23px 0 29px;
-  font-size: 10px;
-}
-.game-facts span {
-  display: flex;
-  align-items: center;
-  gap: 7px;
-}
-.game-facts svg {
-  width: 14px;
-}
-.play-copy > small {
-  display: block;
-  font-size: 8px;
-  margin-top: 16px;
-  color: #d5e8ff;
 }
 .celebration-top {
   display: flex;
@@ -1402,9 +1199,6 @@ dialog::backdrop {
   .event-grid {
     gap: 14px;
   }
-  .play-inner {
-    gap: 25px;
-  }
   .date-banner strong {
     font-size: 85px;
   }
@@ -1462,8 +1256,8 @@ dialog::backdrop {
     margin-top: 27px;
   }
   .hero-posters {
-    margin-top: 36px;
-    padding: 95px 58px 0 20px;
+    margin-top: 28px;
+    padding: 78px 58px 10px 20px;
   }
   .edition {
     top: 12px;
@@ -1564,28 +1358,6 @@ dialog::backdrop {
   }
   .events-foot svg {
     flex-shrink: 0;
-  }
-  .play-inner {
-    display: flex;
-    flex-direction: column;
-    gap: 0;
-  }
-  .play-copy {
-    align-self: stretch;
-    padding: 25px 15px 55px;
-  }
-  .play-copy h2 {
-    font-size: 61px;
-  }
-  .play-copy > p {
-    max-width: 100%;
-    font-size: 13px;
-  }
-  .play-copy .eyebrow {
-    font-size: 8px;
-  }
-  .play-copy > small {
-    font-size: 9px;
   }
   .celebration-top {
     display: block;

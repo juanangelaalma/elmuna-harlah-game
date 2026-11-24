@@ -4,14 +4,10 @@ import {
   ArrowDown,
   MoveUpRight,
   Smile,
-  Timer,
-  Globe,
-  Sparkles,
   CalendarPlus,
   VolumeX,
   Volume2,
 } from "lucide";
-import { initFestival } from "./festival.js";
 import { initGame } from "./game.js";
 import { initMotion } from "./motion.js";
 import { initLiveJourney } from "./live-journey.js";
@@ -23,9 +19,6 @@ export function refreshIcons() {
       ArrowDown,
       MoveUpRight,
       Smile,
-      Timer,
-      Globe,
-      Sparkles,
       CalendarPlus,
       VolumeX,
       Volume2,
@@ -33,7 +26,6 @@ export function refreshIcons() {
   });
 }
 refreshIcons();
-initFestival();
 initLiveJourney(document.querySelector("#timeline"));
 
 const reducedMotion = matchMedia("(prefers-reduced-motion: reduce)");

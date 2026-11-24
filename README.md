@@ -20,22 +20,14 @@ The homepage uses `proposal.html` as its editorial source: the official branding
 details, Harlah 41/42 documentation, seven support choices, funding recap, BRI
 account, and official channels. Both WhatsApp links reuse the proposal's exact
 message payload and QR assets. Premium/regular benefits and partnership conditions
-link directly to the relevant proposal appendices. The four-poster carousel
-retains its pause, swipe, and reduced-motion behavior; Marble Rush retains three
-playable worlds. The countdown targets the finale at 19.00 WIB on 20 December 2026.
+link directly to the relevant proposal appendices. The hero pairs the four-poster
+carousel (with pause, swipe, and reduced-motion support) with a **Main Marble
+Rush** button. The navigation link and shared game URLs still target `/#play`,
+now the hero's play button. Marble Rush retains three playable worlds. The
+countdown targets the finale at 19.00 WIB on 20 December 2026.
 All four event cards share the same framed poster surface, pointer-driven tilt
 and reflective shine, plus a keyboard-focus highlight. Each effect resets on
 pointer exit, touch release, blur, or opening details; reduced motion disables tilt.
-
-## Festival island
-
-The hero is a procedural Three.js festival diorama. Drag horizontally or use the
-left, reset, and right buttons to change the view. Select the dialogue stage,
-badminton court, or video studio (or their keyboard-accessible labels) to open
-the existing event details. The gold 43 portal opens Marble Rush. Vertical touch
-scrolling remains available; there is no automatic island motion. Without WebGL,
-the same event and game buttons remain accessible with an explanatory message.
-The poster carousel is now in the play section.
 
 ## Timeline
 

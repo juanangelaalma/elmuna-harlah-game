@@ -56,8 +56,9 @@ test("mobile reveals cards individually and respects motion preference changes",
 test("posters cycle through all four events and honor reduced motion", async ({ page }) => {
   await page.emulateMedia({ reducedMotion: "reduce" });
   await page.goto("/");
-  const poster = page.getByRole("img", { name: "Poster unggulan Dialog Interaktif" });
-  await poster.scrollIntoViewIfNeeded();
+  const carousel = page.getByRole("region", { name: "Poster empat acara" });
+  const poster = carousel.getByRole("img", { name: "Poster unggulan Dialog Interaktif" });
+  await expect(poster).toBeInViewport();
   await expect.poll(() => poster.evaluate((image) => image.naturalWidth)).toBeGreaterThan(0);
   const front = page.locator('.swap-card[data-position="0"]');
   await expect(front.getByRole("img")).toBeVisible();

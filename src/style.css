@@ -1257,10 +1257,10 @@ dialog::backdrop {
   }
   .hero-posters {
     margin-top: 28px;
-    padding: 78px 58px 10px 20px;
+    padding: 94px 78px 10px 20px;
   }
   .edition {
-    top: 12px;
+    top: 0;
     right: 10px;
     font-size: 8px;
   }

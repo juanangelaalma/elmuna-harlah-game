@@ -1660,6 +1660,11 @@ dialog::backdrop {
   border: 1px solid #d9e5ee;
   border-radius: 5px;
   background: #edf5fc;
+  text-decoration: none;
+}
+#sponsorship .sponsor-ticket:hover h4 {
+  text-decoration: underline;
+  text-underline-offset: 3px;
 }
 #sponsorship .sponsor-ticket-primary {
   background: var(--blue);

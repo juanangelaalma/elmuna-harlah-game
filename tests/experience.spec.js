@@ -1,5 +1,32 @@
 import { test, expect } from "@playwright/test";
 
+test("sponsor packages open WhatsApp with the selected support", async ({ browser, baseURL }) => {
+  const page = await browser.newPage({ javaScriptEnabled: false });
+  await page.goto(baseURL);
+  const packages = [
+    ["Tunggal", "paket Tunggal"],
+    ["Utama", "paket Utama"],
+    ["Mitra", "paket Mitra"],
+    ["Pendukung", "paket Pendukung"],
+    ["Sahabat Harlah", "paket Sahabat Harlah [nominal pilihan]"],
+    ["Donatur", "sebagai donatur dengan donasi [bentuk dukungan]"],
+    ["Barang & Jasa", "barang atau jasa [bentuk dukungan]"],
+  ];
+  for (const [name, selection] of packages) {
+    const link = page.locator(".sponsor-ticket").filter({ has: page.getByRole("heading", { name, exact: true }) });
+    const url = new URL(await link.getAttribute("href"));
+    expect(url.origin + url.pathname).toBe("https://wa.me/6283117737967");
+    const message = url.searchParams.get("text");
+    expect(message).toContain("Saya [nama] dari [usaha/instansi].");
+    expect(message).toContain(selection);
+    expect(message).toContain("Mohon informasi kerja samanya. Terima kasih.");
+  }
+  await page.route("https://wa.me/**", (route) => route.fulfill({ body: "WhatsApp" }));
+  await page.locator(".sponsor-ticket").filter({ has: page.getByRole("heading", { name: "Mitra", exact: true }) }).click();
+  expect(new URL(page.url()).searchParams.get("text")).toContain("paket Mitra");
+  await page.close();
+});
+
 test("sponsor attention plays once and replays after reload", async ({ page }) => {
   await page.setViewportSize({ width: 1440, height: 1000 });
   await page.emulateMedia({ reducedMotion: "no-preference" });

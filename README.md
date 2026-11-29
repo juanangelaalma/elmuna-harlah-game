@@ -21,10 +21,10 @@ details, Harlah 41/42 documentation, seven support choices, funding recap, BRI
 account, and official channels. Both WhatsApp links reuse the proposal's exact
 message payload and QR assets. Premium/regular benefits and partnership conditions
 link directly to the relevant proposal appendices. The hero pairs the four-poster
-carousel (with pause, swipe, and reduced-motion support) with a **Main Marble
-Rush** button. The navigation link and shared game URLs still target `/#play`,
-now the hero's play button. Marble Rush retains three playable worlds. The
-countdown targets the finale at 19.00 WIB on 20 December 2026.
+carousel (with pause, swipe, and reduced-motion support) with a **Jadi sponsor**
+link to the sponsorship section. The navigation link and shared game URLs target
+`/#play`, the Marble Rush navigation link. Marble Rush retains three playable
+worlds. The countdown targets the finale at 19.00 WIB on 20 December 2026.
 All four event cards share the same framed poster surface, pointer-driven tilt
 and reflective shine, plus a keyboard-focus highlight. Each effect resets on
 pointer exit, touch release, blur, or opening details; reduced motion disables tilt.

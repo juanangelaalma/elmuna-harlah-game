@@ -1,5 +1,76 @@
 import { test, expect } from "@playwright/test";
 
+test("sponsor attention plays once and replays after reload", async ({ page }) => {
+  await page.setViewportSize({ width: 1440, height: 1000 });
+  await page.emulateMedia({ reducedMotion: "no-preference" });
+  await page.addInitScript(() => {
+    window.arrowSamples = [];
+    const sample = () => {
+      const arrow = document.querySelector(".sponsor-cta-arrow");
+      if (arrow) {
+        const style = getComputedStyle(arrow);
+        window.arrowSamples.push({
+          opacity: Number(style.opacity),
+          offset: parseFloat(getComputedStyle(arrow.querySelector("path")).strokeDashoffset),
+          y: style.transform === "none" ? 0 : new DOMMatrixReadOnly(style.transform).f,
+        });
+      }
+      requestAnimationFrame(sample);
+    };
+    requestAnimationFrame(sample);
+  });
+
+  const observe = async () => {
+    await page.waitForTimeout(4500);
+    const samples = await page.evaluate(() => window.arrowSamples);
+    let episodes = 0;
+    let visible = false;
+    for (const sample of samples) {
+      if (sample.opacity > 0.1 && !visible) episodes += 1;
+      visible = sample.opacity > 0.1;
+    }
+    expect(episodes).toBe(1);
+    expect(samples.some((sample) => sample.opacity > 0.1 && sample.offset > 0 && sample.offset < 100)).toBe(true);
+    expect(samples.some((sample) => sample.opacity > 0.1 && sample.y > 0)).toBe(true);
+    await expect(page.locator(".sponsor-cta-arrow")).toHaveCSS("opacity", "0");
+  };
+
+  await page.goto("/");
+  await observe();
+  await page.reload();
+  await observe();
+  await page.evaluate(() => { window.arrowSamples = []; });
+  await page.setViewportSize({ width: 390, height: 844 });
+  await page.waitForTimeout(4500);
+  expect(await page.evaluate(() => Math.max(...window.arrowSamples.map((sample) => sample.opacity)))).toBe(0);
+});
+
+test("sponsor attention respects reduced motion and keeps navigation", async ({ page }) => {
+  await page.setViewportSize({ width: 390, height: 844 });
+  await page.emulateMedia({ reducedMotion: "reduce" });
+  await page.goto("/");
+  const cta = page.getByRole("link", { name: "Jadi sponsor" });
+  const arrow = page.locator(".sponsor-cta-arrow");
+  await expect(cta).toBeVisible();
+  await expect(arrow).toHaveCSS("opacity", "0");
+  while (!(await cta.evaluate((element) => element === document.activeElement))) {
+    await page.keyboard.press("Tab");
+  }
+  expect(await cta.evaluate((element) => getComputedStyle(element).outlineStyle)).not.toBe("none");
+  await page.keyboard.press("Enter");
+  await expect(page).toHaveURL(/#sponsorship$/);
+  await expect(page.locator("#sponsorship")).toBeInViewport();
+
+  await page.emulateMedia({ reducedMotion: "no-preference" });
+  await page.goto("/");
+  await expect.poll(async () => Number(await arrow.evaluate((element) => getComputedStyle(element).opacity))).toBeGreaterThan(0.1);
+  await page.emulateMedia({ reducedMotion: "reduce" });
+  await expect(arrow).toHaveCSS("opacity", "0");
+  await cta.click();
+  await expect(page).toHaveURL(/#sponsorship$/);
+  await expect(page.locator("#sponsorship")).toBeInViewport();
+});
+
 test("all four event posters tilt independently and reset with reduced motion", async ({ page }) => {
   await page.goto("/");
   const cards = page.locator(".event-card");

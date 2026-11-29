@@ -5,6 +5,7 @@ gsap.registerPlugin(ScrollTrigger);
 
 export function initMotion() {
   const media = gsap.matchMedia();
+  let sponsorCueConsumed = false;
   media.add(
     {
       desktop: "(min-width: 761px)",
@@ -12,7 +13,10 @@ export function initMotion() {
       reduced: "(prefers-reduced-motion: reduce)",
     },
     (context) => {
-      if (context.conditions.reduced) return;
+      if (context.conditions.reduced) {
+        sponsorCueConsumed = true;
+        return;
+      }
       const mobile = context.conditions.mobile;
       const distance = mobile ? 18 : 32;
       const defaults = { duration: 0.65, ease: "power3.out", clearProps: "all" };
@@ -37,6 +41,18 @@ export function initMotion() {
         { strokeDashoffset: 0, duration: 0.6, ease: "power2.out", clearProps: "all" },
         0.6,
       );
+
+      const arrow = document.querySelector(".sponsor-cta-arrow");
+      const arrowPath = arrow?.querySelector("path");
+      if (arrowPath && !sponsorCueConsumed) {
+        hero.call(() => { sponsorCueConsumed = true; }, null, "+=0.2")
+          .set(arrow, { opacity: 1, clearProps: false })
+          .to(arrowPath, { strokeDashoffset: 0, duration: 0.6, ease: "power2.out", clearProps: false })
+          .to(arrow, { y: 5, duration: 0.4, ease: "power2.inOut", clearProps: false })
+          .to(arrow, { opacity: 0, duration: 0.3, ease: "power2.in", clearProps: false }, "+=0.45")
+          .set(arrow, { clearProps: "transform,opacity" })
+          .set(arrowPath, { clearProps: "stroke-dashoffset" });
+      }
 
       gsap.from(".events .section-heading > *", {
         ...defaults,

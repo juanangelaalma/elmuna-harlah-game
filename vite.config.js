@@ -12,6 +12,7 @@ export default defineConfig({
         proposalPreview: new URL("./proposal-preview.html", import.meta.url).pathname,
         qcard: new URL("./qcard.html", import.meta.url).pathname,
         funCup: new URL("./fun-cup.html", import.meta.url).pathname,
+        funCupBanner: new URL("./fun-cup-banner.html", import.meta.url).pathname,
       },
       output: {
         manualChunks(id) {

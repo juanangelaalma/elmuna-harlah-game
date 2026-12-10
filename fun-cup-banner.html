@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Banner El Muna Fun Cup — GOR Balerejo</title>
+  <link rel="stylesheet" href="/src/fun-cup-banner.css" />
+</head>
+<body>
+  <a class="banner-skip" href="#banner">Lewati ke banner</a>
+  <div class="banner-tools">
+    <div class="banner-actions"><a href="/">← Kembali ke beranda</a><button id="print-banner" type="button">Cetak / Simpan PDF</button></div>
+    <p>Rasio 4:3 · Ukuran cetak contoh 20 × 15 cm · Dapat diperbesar ke 2 × 1,5 m</p>
+    <p>Di dialog cetak, gunakan ukuran dari halaman, skala 100%, tanpa margin dan header/footer, serta aktifkan grafis latar.</p>
+    <p class="banner-status" role="status"></p>
+  </div>
+  <div class="banner-frame">
+    <main id="banner" class="banner-artboard" aria-labelledby="banner-title">
+      <div class="banner-watermark" aria-hidden="true">43</div>
+      <div class="banner-court" aria-hidden="true"></div>
+      <span class="banner-star banner-star-one" aria-hidden="true">✳</span><span class="banner-star banner-star-two" aria-hidden="true">✦</span><span class="banner-star banner-star-three" aria-hidden="true">✦</span>
+      <header class="banner-masthead">
+        <img class="banner-logo" src="/road-to-43-branding.png" alt="Logo penyelenggara dan Harlah ke-43 Remas Al Munawwar" />
+        <p>Remaja Masjid Agung Al Munawwar<br /><span>Harlah ke-43 · 2026</span></p>
+      </header>
+      <p class="banner-welcome">Selamat Datang</p>
+      <h1 id="banner-title" class="banner-title"><span>El Muna</span><strong>Fun Cup</strong></h1>
+      <p class="banner-category">Badminton · Ganda Campuran</p>
+      <p class="banner-tagline">Find your perfect match.</p>
+      <svg class="banner-illustration" aria-hidden="true" viewBox="0 0 792 370" width="100%" height="100%" fill="none">
+        <defs>
+          <clipPath id="banner-racket-head"><ellipse cx="0" cy="0" rx="67" ry="92" /></clipPath>
+          <g id="banner-racket">
+            <g clip-path="url(#banner-racket-head)" stroke="#fff" stroke-width="2" opacity=".8">
+              <path d="M-60-100V100M-40-100V100M-20-100V100M0-100V100M20-100V100M40-100V100M60-100V100M-75-75H75M-75-50H75M-75-25H75M-75 0H75M-75 25H75M-75 50H75M-75 75H75" />
+            </g>
+            <ellipse cx="0" cy="0" rx="67" ry="92" stroke="currentColor" stroke-width="11" />
+            <path d="M0 92V202" stroke="currentColor" stroke-width="9" /><path d="M0 190V260" stroke="#14213d" stroke-width="20" stroke-linecap="round" />
+          </g>
+        </defs>
+        <use href="#banner-racket" transform="translate(230 110) rotate(-43)" color="#ffbe35" />
+        <use href="#banner-racket" transform="translate(430 110) rotate(43)" color="#a7def3" />
+        <g transform="translate(660 175) rotate(-30)"><path d="M-48-70L-15 15H15L48-70Q0-92-48-70Z" fill="#fff" stroke="#fff" stroke-width="5"/><path d="M-27-74L-8 13M0-78V13M27-74L8 13" stroke="#a7def3" stroke-width="4"/><path d="M-15 15Q0 53 15 15Z" fill="#ffbe35" /></g>
+      </svg>
+      <section class="banner-event" aria-label="Tanggal dan lokasi">
+        <time datetime="2026-12-13">Minggu, 13 Desember 2026</time><p>GOR Balerejo</p>
+      </section>
+      <footer class="banner-footer"><p>Merawat Warisan<br /><em>Menguatkan Perjuangan</em></p><strong>Mainnya Fun,<br />Hadiahnya Serius!</strong></footer>
+    </main>
+  </div>
+  <script type="module" src="/src/fun-cup-banner.js"></script>
+</body>
+</html>
